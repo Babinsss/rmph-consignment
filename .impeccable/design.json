@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T10:17:00+08:00",
+  "title": "Design System: RMPH Consignment",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "RMPH Navy",
+        "canonical": "#0b2a6b",
+        "tonalRamp": ["#030d24", "#051435", "#092257", "#0b2a6b", "#133b8a", "#3b6fd4", "#93c5fd", "#eff4ff"]
+      },
+      "danger": {
+        "role": "secondary",
+        "displayName": "RMPH Crimson",
+        "canonical": "#c81e2a",
+        "tonalRamp": ["#3f080c", "#70141b", "#a51822", "#c81e2a", "#dc2626", "#ef4444", "#fca5a5", "#fef2f2"]
+      },
+      "ground": {
+        "role": "neutral",
+        "displayName": "Clinical Porcelain",
+        "canonical": "#f8fafc",
+        "tonalRamp": ["#0f172a", "#334155", "#475569", "#64748b", "#94a3b8", "#cbd5e1", "#e2e8f0", "#f8fafc"]
+      }
+    },
+    "typographyMeta": {
+      "headline": { "displayName": "Headline", "purpose": "Page titles and primary workspace headings." },
+      "title": { "displayName": "Title", "purpose": "Section headers, widget titles, and card heads." },
+      "body": { "displayName": "Body", "purpose": "Table cells, form inputs, and report previews." },
+      "label": { "displayName": "Label", "purpose": "Column headers, sidebar groups, and status pills." }
+    },
+    "shadows": [
+      {
+        "name": "hairline-card",
+        "value": "0 1px 2px rgba(15, 23, 42, 0.03)",
+        "purpose": "Whisper structural lift for cards and data tables."
+      }
+    ],
+    "motion": [
+      {
+        "name": "row-hover",
+        "value": "150ms ease",
+        "purpose": "Subtle hover transition for interactive table rows and sidebar items."
+      }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Primary transaction action in RMPH Navy.",
+      "html": "<button class=\"ds-btn-primary\" type=\"button\">Issue Stock</button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; gap: 6px; background: #0b2a6b; color: #ffffff; border: 1px solid #092257; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-primary:hover { background: #092257; } .ds-btn-primary:focus-visible { outline: 2px solid #0b2a6b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Danger Export Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "PDF export or critical action in RMPH Crimson.",
+      "html": "<button class=\"ds-btn-danger\" type=\"button\">Export PDF</button>",
+      "css": ".ds-btn-danger { display: inline-flex; align-items: center; gap: 6px; background: #c81e2a; color: #ffffff; border: 1px solid #a51822; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 600; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-danger:hover { background: #a51822; } .ds-btn-danger:focus-visible { outline: 2px solid #c81e2a; outline-offset: 2px; }"
+    },
+    {
+      "name": "Secondary Quiet Button",
+      "kind": "button",
+      "description": "Low-emphasis secondary action over white surfaces.",
+      "html": "<button class=\"ds-btn-quiet\" type=\"button\">Receive</button>",
+      "css": ".ds-btn-quiet { display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #0f172a; border: 1px solid #cbd5e1; border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background-color 150ms ease; } .ds-btn-quiet:hover { background: #f8fafc; } .ds-btn-quiet:focus-visible { outline: 2px solid #0b2a6b; outline-offset: 2px; }"
+    },
+    {
+      "name": "Sidebar Navigation Item",
+      "kind": "nav",
+      "description": "Active and resting navigation links inside the deep navy rail.",
+      "html": "<nav class=\"ds-rail\"><a class=\"ds-nav ds-nav-active\" href=\"#\">Overview</a><a class=\"ds-nav\" href=\"#\">Catalog</a></nav>",
+      "css": ".ds-rail { background: #0b2a6b; padding: 12px; border-radius: 8px; display: flex; flex-direction: column; gap: 4px; width: 220px; } .ds-nav { display: block; padding: 7px 10px; border-radius: 8px; font-size: 13px; font-weight: 500; color: #e2e8f0; text-decoration: none; border: 1px solid transparent; transition: background-color 150ms ease; } .ds-nav:hover { background: rgba(255,255,255,0.09); } .ds-nav-active { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.22); color: #ffffff; font-weight: 600; }"
+    },
+    {
+      "name": "Status Pill",
+      "kind": "chip",
+      "description": "Semantic badge for stockout, low-stock, and category status.",
+      "html": "<div class=\"ds-pills\"><span class=\"ds-pill ds-pill-out\">Out</span><span class=\"ds-pill ds-pill-low\">Low</span><span class=\"ds-pill ds-pill-cat\">Medical Supplies</span></div>",
+      "css": ".ds-pills { display: flex; gap: 8px; } .ds-pill { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 600; } .ds-pill-out { background: #fef2f2; color: #c81e2a; border: 1px solid #fecaca; } .ds-pill-low { background: #fffbeb; color: #b45309; border: 1px solid #fde68a; } .ds-pill-cat { background: #eff4ff; color: #0b2a6b; border: 1px solid #bfdbfe; }"
+    },
+    {
+      "name": "Transaction Summary Bar",
+      "kind": "custom",
+      "refersTo": "summary-bar",
+      "description": "Live line, unit, and PHP cost totals inside transaction repeaters.",
+      "html": "<div class=\"ds-summary\"><span>Lines: <strong>2</strong></span><div><span>Total Units: <strong>140</strong></span><span>Total Cost: <strong>PHP 14,500.00</strong></span></div></div>",
+      "css": ".ds-summary { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 16px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 13px; color: #475569; font-variant-numeric: tabular-nums; } .ds-summary div { display: flex; gap: 24px; } .ds-summary strong { color: #0b2a6b; font-weight: 700; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Capiz Clinical Dispatch",
+    "overview": "RMPH Consignment uses a bright, low-noise operational system built for daytime pharmacy and consignment workstations at Roxas Memorial Provincial Hospital. The palette is drawn directly from the hospital seal: deep RMPH navy anchors navigation and primary actions, cool porcelain and white carry dense inventory tables, and muted crimson appears only in the top 2px hospital seal hairline, expired or out-of-stock alerts, and PDF export actions.\n\nCopy stays minimal and direct across forms, tables, and filters so staff scan stock levels, batch expiries, and transaction totals without reading prose. Official hospital titles and General Form No. 18 (GF-18) headings remain explicit on printable PDF reports.",
+    "keyCharacteristics": [
+      "Light-only clinical canvas (#f8fafc) with crisp #ffffff panels and 1px solid #e2e8f0 hairlines.",
+      "Deep RMPH navy (#0b2a6b) full-height navigation rail paired with a 2px navy-to-crimson top seal hairline.",
+      "Tabular numerals (font-variant-numeric: tabular-nums) enforced on all KPI metrics, table cells, PDF numeric columns, and live form summaries.",
+      "Zero duplicate status indicators: each table row shows quantity as plain right-aligned numbers and status as a single badge."
+    ],
+    "rules": [
+      {
+        "name": "The Restrained Crimson Rule",
+        "body": "RMPH Crimson (#c81e2a) is reserved strictly for the 2px top seal bar, critical stockout or expiry states, and PDF export actions. Never use crimson for decorative containers or general navigation highlights.",
+        "section": "colors"
+      },
+      {
+        "name": "The Tabular Figures Rule",
+        "body": "Every quantity, cost, stock balance, and summary metric must render with font-variant-numeric: tabular-nums and right alignment in tables.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Separation Rule",
+        "body": "Separate containers with 1px solid #e2e8f0 borders and tonal ground shifts (#f8fafc vs #ffffff) rather than decorative drop shadows or >1px colored side borders.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep column headers to 1 or 2 words (Stock #, Item, On Hand, Reorder, Expiry, Status).",
+      "Do stack Section blocks with columnSpanFull() on transaction forms so item repeaters get full horizontal room.",
+      "Do use ->native(false) or appearance: none with ::picker-icon { display: none } on selects so dropdowns render single chevrons cleanly.",
+      "Do include a live rmph-summary-bar and stock-cap validation on multi-line stock transactions."
+    ],
+    "donts": [
+      "Don't enable dark mode on this clinical workspace.",
+      "Don't reuse Filament's .fi-ta-ctn class on custom non-Filament Blade wrappers (its flex layout splits children sideways).",
+      "Don't duplicate stock status in both the numeric On Hand column and a separate Status column.",
+      "Don't add >1px colored border-left stripes or verbose helper paragraphs under routine fields."
+    ]
+  }
+}
