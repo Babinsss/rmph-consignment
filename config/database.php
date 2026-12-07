@@ -84,6 +84,26 @@ return [
             ]) : [],
         ],
 
+        'ihomis' => [
+            'driver' => 'mysql',
+            'host' => env('IHOMIS_HOST', '192.168.1.2'),
+            'port' => env('IHOMIS_PORT', '3306'),
+            'database' => env('IHOMIS_DATABASE', 'homis'),
+            'username' => env('IHOMIS_USER', 'sa'),
+            'password' => env('IHOMIS_PASSWORD', ''),
+            'unix_socket' => '',
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => false,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::ATTR_TIMEOUT => (int) env('IHOMIS_CONNECT_TIMEOUT', 5),
+                Mysql::ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
         'pgsql' => [
             'driver' => 'pgsql',
             'url' => env('DB_URL'),

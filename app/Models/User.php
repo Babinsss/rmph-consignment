@@ -75,4 +75,18 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->role === UserRole::Ward;
     }
+
+    public function isCsr(): bool
+    {
+        return $this->is_active
+            && $this->isWard()
+            && $this->ward !== null
+            && $this->ward->is_active
+            && strtoupper(trim((string) $this->ward->code)) === 'CSR';
+    }
+
+    public function canAccessCsrSalesReport(): bool
+    {
+        return $this->is_active && ($this->isAdmin() || $this->isCsr());
+    }
 }

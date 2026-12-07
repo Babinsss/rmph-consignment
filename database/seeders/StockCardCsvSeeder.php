@@ -109,6 +109,7 @@ class StockCardCsvSeeder extends Seeder
                         if ($remarkText !== '') {
                             $noteOnlyRemarks[] = $remarkText;
                         }
+
                         continue;
                     }
 
@@ -127,7 +128,7 @@ class StockCardCsvSeeder extends Seeder
                                 $cardCounter,
                                 $adminId,
                                 $qtyIn,
-                                'Return/transfer from ' . $ward->name
+                                'Return/transfer from '.$ward->name
                             );
 
                             StockMovement::create([
@@ -146,7 +147,7 @@ class StockCardCsvSeeder extends Seeder
                                 'total_cost' => round($qtyIn * $unitCost, 2),
                                 'balance_after' => $row['bal_qty'] ?? $runningBalance,
                                 'user_id' => $adminId,
-                                'remarks' => trim('Imported from GF-18 Stock Card' . ($row['extra'] !== '' ? ' | ' . $row['extra'] : '')),
+                                'remarks' => trim('Imported from GF-18 Stock Card'.($row['extra'] !== '' ? ' | '.$row['extra'] : '')),
                             ]);
                         } else {
                             $supplier = $this->resolveSupplier($party !== '' ? $party : $cardSupplier->name, $supplierCache);
@@ -220,7 +221,7 @@ class StockCardCsvSeeder extends Seeder
 
                         $issuanceRef = $row['reference'] !== '' ? $row['reference'] : sprintf('HIST-ISS-%04d-%d', $cardCounter, $rowIdx + 1);
                         if (Issuance::query()->where('reference_no', $issuanceRef)->exists()) {
-                            $issuanceRef .= '-' . $rowIdx;
+                            $issuanceRef .= '-'.$rowIdx;
                         }
 
                         $issuance = Issuance::create([
@@ -274,7 +275,7 @@ class StockCardCsvSeeder extends Seeder
                     $existingNotes = trim((string) $item->notes);
                     $joined = implode(' | ', array_unique($noteOnlyRemarks));
                     $item->update([
-                        'notes' => $existingNotes !== '' ? $existingNotes . "\n" . $joined : $joined,
+                        'notes' => $existingNotes !== '' ? $existingNotes."\n".$joined : $joined,
                     ]);
                 }
             }
@@ -305,6 +306,7 @@ class StockCardCsvSeeder extends Seeder
                     'unit' => 'PIECE',
                     'rows' => [],
                 ];
+
                 continue;
             }
 
@@ -314,12 +316,14 @@ class StockCardCsvSeeder extends Seeder
 
             if (str_starts_with($c0, 'S T O C K')) {
                 $current['stock_no'] = trim((string) ($row[10] ?? ''));
+
                 continue;
             }
 
             if ($c0 === 'AGENCY/ OFFICE:') {
                 $current['location'] = trim((string) ($row[5] ?? ''));
                 $current['reorder_point'] = (int) preg_replace('/\D+/', '', (string) ($row[11] ?? '0'));
+
                 continue;
             }
 
@@ -329,6 +333,7 @@ class StockCardCsvSeeder extends Seeder
                 if ($unit !== '') {
                     $current['unit'] = $unit;
                 }
+
                 continue;
             }
 
@@ -379,6 +384,7 @@ class StockCardCsvSeeder extends Seeder
                         'extra' => '',
                     ];
                 }
+
                 continue;
             }
 
@@ -446,7 +452,7 @@ class StockCardCsvSeeder extends Seeder
             return null;
         }
 
-        return $this->resolveWard(self::KNOWN_WARD_ALIASES[$upper], $cache);
+        return $this->resolveWard($upper, $cache);
     }
 
     private function resolveWard(string $rawName, array &$cache): Ward
@@ -461,14 +467,27 @@ class StockCardCsvSeeder extends Seeder
             return $cache[$name];
         }
 
-        $ward = Ward::query()->firstOrCreate(
-            ['name' => $name],
-            [
+        $codes = [$upper];
+        foreach (self::KNOWN_WARD_ALIASES as $aliasKey => $aliasName) {
+            if (strcasecmp($aliasName, $name) === 0) {
+                $codes[] = (string) $aliasKey;
+            }
+        }
+        $codes = array_values(array_unique(array_filter($codes)));
+
+        $ward = Ward::query()
+            ->where('name', $name)
+            ->when($codes !== [], fn ($query) => $query->orWhereIn('code', $codes))
+            ->first();
+
+        if (! $ward) {
+            $ward = Ward::query()->create([
+                'name' => $name,
                 'code' => Str::upper(Str::substr(preg_replace('/[^A-Za-z0-9]/', '', $name), 0, 12)) ?: 'WARD',
                 'type' => str_contains($name, 'PHARMACY') ? 'pharmacy' : (str_contains($name, 'DEPT') ? 'department' : 'ward'),
                 'is_active' => true,
-            ]
-        );
+            ]);
+        }
 
         return $cache[$name] = $ward;
     }

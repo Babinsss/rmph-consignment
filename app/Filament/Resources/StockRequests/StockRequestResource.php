@@ -32,6 +32,7 @@ use Filament\Tables\Filters\SelectFilter;
 use Filament\Tables\Table;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Support\HtmlString;
+use Illuminate\Support\Js;
 use UnitEnum;
 
 class StockRequestResource extends Resource
@@ -246,6 +247,7 @@ class StockRequestResource extends Resource
             ])
             ->recordActions([
                 ViewAction::make(),
+                self::makePrintAction(),
                 Action::make('cancel')
                     ->label('Cancel')
                     ->icon(Heroicon::OutlinedXCircle)
@@ -261,6 +263,18 @@ class StockRequestResource extends Resource
                         }
                     }),
             ]);
+    }
+
+    /**
+     * Build a print action that triggers the browser print modal directly via hidden iframe.
+     */
+    public static function makePrintAction(string $name = 'print', string $label = 'Print'): Action
+    {
+        return Action::make($name)
+            ->label($label)
+            ->icon(Heroicon::OutlinedPrinter)
+            ->color('gray')
+            ->alpineClickHandler(fn (StockRequest $record): string => 'window.printStockRequestForm('.Js::from(route('stock-requests.print', $record)).')');
     }
 
     public static function getRelations(): array

@@ -31,6 +31,12 @@ class Dashboard extends BaseDashboard
         $isWard = auth()->user()?->isWard() ?? false;
 
         return [
+            Action::make('csr_sales_report')
+                ->label('CSR Sales & Slips')
+                ->icon(Heroicon::OutlinedReceiptPercent)
+                ->color('gray')
+                ->url(fn (): string => CsrSalesReportPage::getUrl())
+                ->visible(CsrSalesReportPage::canAccess()),
             Action::make('request_tracker')
                 ->label('Tracker')
                 ->icon(Heroicon::OutlinedCalendarDays)

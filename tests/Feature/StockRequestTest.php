@@ -16,6 +16,7 @@ use App\Models\Ward;
 use App\Services\InventoryService;
 use App\Services\StockRequestService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Js;
 use Illuminate\Validation\ValidationException;
 use Tests\TestCase;
 
@@ -265,5 +266,55 @@ class StockRequestTest extends TestCase
         $page->data = ['period' => 'year', 'year' => 2026, 'ward_id' => $this->icuWard->id];
         $tracker = $page->getTrackerData();
         $this->assertSame(80, $tracker['totals']['requested_qty']);
+    }
+
+    public function test_consignment_replenishment_form_can_be_printed_by_authorized_users(): void
+    {
+        $service = app(StockRequestService::class);
+        $request = $service->createRequest([
+            'reference_no' => 'REQ-CON-001',
+            'request_date' => '2026-12-07',
+        ], [
+            ['item_id' => $this->gloves->id, 'quantity_requested' => 10],
+        ], $this->erUser);
+
+        $service->fulfillRequest($request->id, [$request->items->first()->id => 7], $this->pharmacist, '2026-12-07');
+
+        $expectedHandler = 'window.printStockRequestForm('.Js::from(route('stock-requests.print', $request)).')';
+
+        $this->actingAs($this->erUser);
+        $this->get('/admin/stock-requests')
+            ->assertOk()
+            ->assertSee('window.printStockRequestForm = window.printStockRequestForm', false)
+            ->assertSee($expectedHandler, false)
+            ->assertDontSee('target="_blank"', false);
+
+        $this->get("/admin/stock-requests/{$request->id}")
+            ->assertOk()
+            ->assertSee($expectedHandler, false)
+            ->assertSee('Print Form (RMH-CON-F01)');
+
+        $printResponse = $this->get(route('stock-requests.print', $request))
+            ->assertOk()
+            ->assertDontSee('page-break-after: always')
+            ->assertSee('CONSIGNMENT REPLENISHMENT FORM')
+            ->assertSee('RMH-CON-F01')
+            ->assertSee('FOR CONSIGNMENT UNIT ONLY')
+            ->assertSee('REQ-CON-001')
+            ->assertSee('Surgical Gloves 7.0')
+            ->assertSee('PAIR')
+            ->assertSeeInOrder(['10', '7', '3']);
+        $this->assertSame(1, substr_count($printResponse->getContent(), '<div class="paper-preview">'));
+
+        $this->flushSession();
+        $this->actingAs($this->pharmacist);
+        $response = $this->get(route('stock-requests.print', ['stockRequest' => $request, 'copies' => 2]))
+            ->assertOk()
+            ->assertSee('class="cut-line"', false);
+        $this->assertSame(2, substr_count($response->getContent(), '<div class="form-container">'));
+
+        $this->flushSession();
+        $this->actingAs($this->icuUser);
+        $this->get(route('stock-requests.print', $request))->assertForbidden();
     }
 }

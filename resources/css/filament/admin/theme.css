@@ -299,3 +299,14 @@ select.fi-select-input::picker-icon {
     display: none;
     content: none;
 }
+
+.rmph-qty-input {
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+.rmph-qty-input::-webkit-outer-spin-button,
+.rmph-qty-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}

@@ -16,7 +16,7 @@ class DatabaseSeeder extends Seeder
             [
                 'email' => 'admin@rmph.gov.ph',
                 'name' => 'RMPH System Administrator',
-                'password' => 'Admin123!',
+                'password' => 'rmph2026',
                 'role' => UserRole::Admin,
             ],
             [

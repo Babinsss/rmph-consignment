@@ -22,6 +22,7 @@ class ViewStockRequest extends ViewRecord
     protected function getHeaderActions(): array
     {
         return [
+            StockRequestResource::makePrintAction('print_form', 'Print Form (RMH-CON-F01)'),
             Action::make('fulfill')
                 ->label('Fulfill & Issue')
                 ->icon(Heroicon::OutlinedCheckCircle)

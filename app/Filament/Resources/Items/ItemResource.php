@@ -18,6 +18,8 @@ use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Resources\Resource;
 use Filament\Schemas\Components\Section;
+use Filament\Schemas\Components\Utilities\Get;
+use Filament\Schemas\Components\Utilities\Set;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
 use Filament\Tables\Columns\IconColumn;
@@ -57,11 +59,30 @@ class ItemResource extends Resource
                     ->schema([
                         TextInput::make('stock_no')
                             ->label('Stock #')
-                            ->maxLength(60),
+                            ->default(fn (Get $get): string => Item::generateNextStockNo($get('category') ?? ItemCategory::MedicalSupply))
+                            ->unique(ignoreRecord: true)
+                            ->maxLength(60)
+                            ->helperText('Auto-assigned sequentially; leave blank to auto-generate.'),
                         Select::make('category')
                             ->label('Category')
                             ->options(ItemCategory::class)
                             ->default(ItemCategory::MedicalSupply)
+                            ->live()
+                            ->afterStateUpdated(function (?string $operation, mixed $state, Get $get, Set $set): void {
+                                if ($operation !== 'create') {
+                                    return;
+                                }
+
+                                $prefixes = implode('|', array_map(
+                                    fn (ItemCategory $category): string => preg_quote($category->stockPrefix(), '/'),
+                                    ItemCategory::cases()
+                                ));
+                                $current = trim((string) ($get('stock_no') ?? ''));
+
+                                if ($current === '' || preg_match("/^(?:{$prefixes})-\\d+$/i", $current) === 1) {
+                                    $set('stock_no', Item::generateNextStockNo($state));
+                                }
+                            })
                             ->required(),
                         TextInput::make('description')
                             ->label('Description')

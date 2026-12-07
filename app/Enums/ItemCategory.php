@@ -25,4 +25,12 @@ enum ItemCategory: string implements HasColor, HasLabel
             self::DrugMedicine => 'success',
         };
     }
+
+    public function stockPrefix(): string
+    {
+        return match ($this) {
+            self::MedicalSupply => 'MS',
+            self::DrugMedicine => 'DM',
+        };
+    }
 }
