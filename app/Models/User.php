@@ -89,4 +89,9 @@ class User extends Authenticatable implements FilamentUser
     {
         return $this->is_active && ($this->isAdmin() || $this->isCsr());
     }
+
+    public function canAccessCsrStockCard(): bool
+    {
+        return $this->is_active && ($this->isAdmin() || $this->isConsignmentOfficer() || $this->isCsr());
+    }
 }

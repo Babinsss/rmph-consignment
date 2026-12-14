@@ -310,3 +310,16 @@ select.fi-select-input::picker-icon {
     -webkit-appearance: none;
     margin: 0;
 }
+
+.rmph-filter-section .fi-select-input-ctn:not(.fi-select-input-ctn-multiple) .fi-select-input-value-ctn {
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.rmph-filter-section .fi-select-input-ctn:not(.fi-select-input-ctn-multiple) .fi-select-input-value-label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}

@@ -37,6 +37,12 @@ class Dashboard extends BaseDashboard
                 ->color('gray')
                 ->url(fn (): string => CsrSalesReportPage::getUrl())
                 ->visible(CsrSalesReportPage::canAccess()),
+            Action::make('csr_stock_card')
+                ->label('CSR Stock Card')
+                ->icon(Heroicon::OutlinedClipboardDocumentList)
+                ->color('gray')
+                ->url(fn (): string => CsrStockCardPage::getUrl())
+                ->visible(CsrStockCardPage::canAccess()),
             Action::make('request_tracker')
                 ->label('Tracker')
                 ->icon(Heroicon::OutlinedCalendarDays)
